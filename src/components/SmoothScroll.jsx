@@ -5,33 +5,56 @@ export default function SmoothScroll({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    // Initialize Lenis smooth scroll
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // exponential out
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
       infinite: false,
     });
 
     lenisRef.current = lenis;
     window.lenis = lenis;
 
-    function raf(time) {
+    let rafId = null;
+    let isActive = true;
+
+    const raf = (time) => {
+      if (!isActive) return;
       lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+      rafId = requestAnimationFrame(raf);
+    };
 
-    const rafId = requestAnimationFrame(raf);
+    const startLoop = () => {
+      if (rafId !== null || !isActive) return;
+      rafId = requestAnimationFrame(raf);
+    };
 
-    // Watch for modal open state via document.body style overflow
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    startLoop();
+
+    // Pause Lenis when a modal locks body scroll
     const observer = new MutationObserver(() => {
       if (document.body.style.overflow === 'hidden') {
         lenis.stop();
@@ -43,7 +66,9 @@ export default function SmoothScroll({ children }) {
     observer.observe(document.body, { attributes: true, attributeFilter: ['style'] });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      isActive = false;
+      stopLoop();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       observer.disconnect();
       lenis.destroy();
       window.lenis = null;

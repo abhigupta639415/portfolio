@@ -26,7 +26,7 @@ export default function About() {
           
           {/* Left Column: Narrative Card */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="flex-1 p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] shadow-2xs flex flex-col justify-between">
+            <div className="flex-1 glow-card-border p-6 sm:p-8 rounded-2xl glass-surface border border-[#E7E3D8] dark:border-[#34332E] shadow-2xs flex flex-col justify-between">
               <div>
                 <h3 className="text-lg font-bold text-[#171717] dark:text-[#F5F3EA] mb-4">
                   Full-Stack Development & AI Integration
@@ -51,7 +51,7 @@ export default function About() {
 
           {/* Right Column: Education Card */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="flex-1 p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] shadow-2xs flex flex-col justify-between">
+            <div className="flex-1 glow-card-border p-6 sm:p-8 rounded-2xl glass-surface border border-[#E7E3D8] dark:border-[#34332E] shadow-2xs flex flex-col justify-between">
               
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -78,11 +78,28 @@ export default function About() {
                   {education.location}
                 </div>
 
+                {/* Schooling */}
+                {education.schooling && (
+                  <div className="mt-4 pt-4 border-t border-[#E7E3D8] dark:border-[#34332E] space-y-2">
+                    {education.schooling.map((school) => (
+                      <div key={school.level} className="flex items-center justify-between gap-2 text-xs">
+                        <div className="min-w-0">
+                          <span className="font-semibold text-[#171717] dark:text-[#F5F3EA]">{school.level}</span>
+                          <span className="text-[#66645F] dark:text-[#B7B4AA]"> &mdash; {school.institution}</span>
+                        </div>
+                        <span className="shrink-0 font-mono font-semibold text-[#C49A2C] dark:text-[#D4AF37]">
+                          {school.score}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {/* Coursework */}
-                <div className="mt-5 pt-4 border-t border-[#E7E3D8] dark:border-[#34332E]">
+                <div className="mt-4 pt-4 border-t border-[#E7E3D8] dark:border-[#34332E]">
                   <div className="text-xs font-mono uppercase tracking-wider text-[#66645F] dark:text-[#B7B4AA] font-semibold mb-2.5 flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-[#C49A2C] dark:text-[#D4AF37]" />
-                    <span>Relevant Coursework</span>
+                    <span>DSA & Core Focus</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {education.coursework.map((course, idx) => (

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Mail,
-  Phone,
   MapPin,
   Send,
   Github,
@@ -25,18 +24,11 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
-  const copyPhone = () => {
-    navigator.clipboard.writeText(personalInfo.phone);
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
   };
 
   const handleDownloadResume = () => {
@@ -212,34 +204,6 @@ export default function Contact() {
                 aria-label="Copy email"
               >
                 {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {/* Phone Card */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex items-center justify-between group hover:border-[#CE8946] transition-all">
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F4E8C1] dark:bg-[#29281F] text-[#CE8946] flex items-center justify-center shrink-0">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-mono text-[#66645F] dark:text-[#B7B4AA]">Phone / WhatsApp</div>
-                  <a
-                    href={`tel:${contactData.details.phone.replace(/\s+/g, '')}`}
-                    className="text-xs sm:text-sm font-semibold text-[#171717] dark:text-[#F5F3EA] hover:text-[#C49A2C] dark:hover:text-[#D4AF37] transition-colors font-mono"
-                  >
-                    {contactData.details.phone}
-                  </a>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={copyPhone}
-                className="p-2 rounded-lg bg-[#FAFAF8] dark:bg-[#23231F] text-[#66645F] dark:text-[#B7B4AA] hover:text-[#171717] dark:hover:text-[#F5F3EA] border border-[#E7E3D8] dark:border-[#34332E] transition-colors cursor-pointer shrink-0"
-                title="Copy phone number to clipboard"
-                aria-label="Copy phone number"
-              >
-                {copiedPhone ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
 

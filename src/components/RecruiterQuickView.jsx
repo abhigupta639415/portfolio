@@ -1,37 +1,37 @@
 import React from 'react';
-import { Code2, Briefcase, Cloud, GraduationCap } from 'lucide-react';
+import { Code2, Briefcase, Cloud, Users } from 'lucide-react';
 
 export default function RecruiterQuickView() {
   const credentials = [
     {
       value: '250+',
-      label: 'DSA Problems Solved',
-      detail: 'LeetCode Algorithms',
+      label: 'LeetCode Problems',
+      detail: 'Data Structures & Algorithms',
       icon: Code2,
       color: 'text-[#C49A2C] dark:text-[#D4AF37]',
       bg: 'bg-[#F4E8C1]/60 dark:bg-[#29281F]'
     },
     {
-      value: '2+',
+      value: '3',
       label: 'Internships',
-      detail: 'Codveda & MLSA KIET',
+      detail: 'FounderCodes, Codveda & MLSA',
       icon: Briefcase,
       color: 'text-[#CE8946]',
       bg: 'bg-[#F4E8C1]/60 dark:bg-[#29281F]'
     },
     {
-      value: 'AWS',
-      label: 'Certified',
-      detail: 'Cloud Practitioner',
-      icon: Cloud,
+      value: '120+',
+      label: 'Students Mentored',
+      detail: 'React.js · 3 Months at KIET',
+      icon: Users,
       color: 'text-[#C49A2C] dark:text-[#D4AF37]',
       bg: 'bg-[#F4E8C1]/60 dark:bg-[#29281F]'
     },
     {
-      value: 'B.Tech',
-      label: 'CSE · 2023–2027',
-      detail: 'KIET Group of Institutions',
-      icon: GraduationCap,
+      value: 'AWS',
+      label: 'Certified',
+      detail: 'Cloud Practitioner (Feb 2026)',
+      icon: Cloud,
       color: 'text-[#CE8946]',
       bg: 'bg-[#F4E8C1]/60 dark:bg-[#29281F]'
     }

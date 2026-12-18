@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -20,7 +21,9 @@ import CustomCursor from './components/CustomCursor';
 import CursorGlow from './components/CursorGlow';
 import Preloader from './components/Preloader';
 import ScrollReveal from './components/ScrollReveal';
-import ZeroGravityCanvas from './components/zerogravity/ZeroGravityCanvas';
+
+// Lazy-load ambient WebGL canvas so initial bundle & LCP stay fast
+const ZeroGravityCanvas = lazy(() => import('./components/zerogravity/ZeroGravityCanvas'));
 
 function PortfolioApp() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -43,14 +46,21 @@ function PortfolioApp() {
   };
 
   return (
-    <SmoothScroll>
-      <div className="min-h-screen bg-[#FAFAF8] text-[#171717] dark:bg-[#0F0F0E] dark:text-[#F5F3EA] relative transition-colors duration-250 selection:bg-[#D4AF37]/30 selection:text-[#171717] dark:selection:text-[#F5F3EA]">
-        
-        {/* Intro Preloader (Session Cached) */}
-        <Preloader />
+    <MotionConfig reducedMotion="user">
+      <SmoothScroll>
+        <div className="min-h-screen bg-[#FAFAF8] text-[#171717] dark:bg-[#0F0F0E] dark:text-[#F5F3EA] relative transition-colors duration-250 selection:bg-[#D4AF37]/30 selection:text-[#171717] dark:selection:text-[#F5F3EA]">
 
-        {/* Ambient Zero-Gravity WebGL 3D Canvas */}
-        <ZeroGravityCanvas />
+          {/* Ambient animated gradient mesh + subtle film grain */}
+          <div className="fixed inset-0 pointer-events-none z-0 bg-mesh-gold" aria-hidden="true" />
+          <div className="fixed inset-0 pointer-events-none z-0 bg-grain opacity-[0.03] dark:opacity-[0.045]" aria-hidden="true" />
+
+          {/* Intro Preloader (Session Cached) */}
+          <Preloader />
+
+          {/* Lazy-Loaded Ambient Zero-Gravity WebGL 3D Canvas */}
+          <Suspense fallback={null}>
+            <ZeroGravityCanvas />
+          </Suspense>
 
         {/* Cursor Glow Spotlight (Desktop) */}
         <CursorGlow />
@@ -125,8 +135,9 @@ function PortfolioApp() {
           onClose={handleCloseCertificate}
         />
 
-      </div>
-    </SmoothScroll>
+        </div>
+      </SmoothScroll>
+    </MotionConfig>
   );
 }
 

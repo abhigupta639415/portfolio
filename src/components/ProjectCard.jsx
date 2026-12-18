@@ -12,29 +12,28 @@ import {
   ShieldCheck,
   Brain,
   MapPin,
-  Bot,
-  AlertTriangle
+  AlertTriangle,
+  Award
 } from 'lucide-react';
 import TiltCard from './zerogravity/TiltCard';
 
 export default function ProjectCard({ project, onOpenDetails }) {
-  const isNetflix = project.id === 'netflixgpt';
+  const isCineMind = project.id === 'cinemind-ai';
   const isNutriGenie = project.id === 'nutrigenie';
-  const isInterviewAI = project.id === 'interviewai';
   const isCivicCare = project.id === 'civiccare';
 
   return (
     <TiltCard
-      maxTilt={7}
-      perspective={1000}
+      maxTilt={8}
+      perspective={1100}
       liftZ={18}
-      scaleOnHover={1.012}
+      scaleOnHover={1.015}
       className="h-full rounded-2xl"
     >
-      <div className="h-full rounded-2xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] transition-all duration-200 shadow-2xs hover:shadow-lg overflow-hidden flex flex-col group">
-      
-      {/* Visual Mockup Container (Clean Editorial Browser Frame) */}
-      <div className="relative bg-[#FAFAF8] dark:bg-[#171716] border-b border-[#E7E3D8] dark:border-[#34332E] p-4 sm:p-5 overflow-hidden">
+      <div className="glow-card-border h-full rounded-2xl glass-surface border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] transition-all duration-250 shadow-2xs hover:shadow-[0_20px_44px_-14px_rgba(212,175,55,0.22)] overflow-hidden flex flex-col group" style={{ transformStyle: 'preserve-3d' }}>
+
+      {/* Visual Mockup Container */}
+      <div className="relative bg-[#FAFAF8]/80 dark:bg-[#171716]/80 border-b border-[#E7E3D8] dark:border-[#34332E] p-4 sm:p-5 overflow-hidden" style={{ transform: 'translateZ(14px)' }}>
         
         {/* Browser Top Bar */}
         <div className="flex items-center justify-between mb-3.5">
@@ -59,59 +58,56 @@ export default function ProjectCard({ project, onOpenDetails }) {
         {/* Mockup Display */}
         <div className="relative rounded-xl overflow-hidden border border-[#E7E3D8] dark:border-[#34332E] bg-[#FFFFFF] dark:bg-[#131311] p-4 min-h-[200px] flex flex-col justify-between">
           
-          {/* 1. NetflixGPT Mockup */}
-          {isNetflix && (
+          {/* 1. CineMind AI Mockup */}
+          {isCineMind && (
             <div className="space-y-3 font-mono">
               <div className="flex items-center justify-between border-b border-[#E7E3D8] dark:border-[#34332E] pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-red-500 font-extrabold text-sm sm:text-base tracking-wider font-sans">
-                    NETFLIX<span className="text-[#C49A2C] dark:text-[#D4AF37] font-mono text-xs ml-1">GPT</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[#171717] dark:text-[#F5F3EA] font-extrabold text-sm tracking-tight font-sans truncate">
+                    CineMind<span className="text-[#C49A2C] dark:text-[#D4AF37] font-mono text-xs ml-1">AI</span>
                   </span>
-                  <span className="text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-1.5 py-0.5 rounded">
-                    OpenAI GPT
+                  <span className="text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-1.5 py-0.5 rounded shrink-0">
+                    OpenAI API
                   </span>
                 </div>
-                <div className="text-[10px] text-[#66645F] dark:text-[#B7B4AA] flex items-center gap-1">
+                <div className="text-[10px] text-[#66645F] dark:text-[#B7B4AA] flex items-center gap-1 shrink-0">
                   <ShieldCheck className="w-3 h-3 text-[#C49A2C] dark:text-[#D4AF37]" />
-                  Firebase Auth
+                  Firebase
                 </div>
               </div>
 
-              {/* Natural language query bar */}
-              <div className="p-2.5 rounded-lg bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex items-center justify-between text-xs">
+              <div className="p-2.5 rounded-lg bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 text-[#171717] dark:text-[#F5F3EA] truncate">
                   <Sparkles className="w-3.5 h-3.5 text-[#C49A2C] dark:text-[#D4AF37] shrink-0" />
-                  <span className="truncate text-xs">
-                    "Mind-bending sci-fi movies like Interstellar with time dilation"
+                  <span className="truncate text-[11px]">
+                    GPT natural-language discovery
                   </span>
                 </div>
                 <span className="shrink-0 text-[10px] font-bold bg-[#C49A2C] dark:bg-[#D4AF37] text-white dark:text-[#171717] px-2 py-0.5 rounded">
-                  GPT-4
+                  GPT
                 </span>
               </div>
 
-              {/* Movie Cards preview */}
               <div className="grid grid-cols-3 gap-2 pt-0.5">
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Interstellar</span>
-                  <div className="text-[9px] text-[#C49A2C] dark:text-[#D4AF37] font-mono">TMDB 8.7/10</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">State</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Redux Toolkit</div>
                 </div>
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Arrival</span>
-                  <div className="text-[9px] text-[#C49A2C] dark:text-[#D4AF37] font-mono">TMDB 8.0/10</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">UI</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Tailwind CSS</div>
                 </div>
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Inception</span>
-                  <div className="text-[9px] text-[#C49A2C] dark:text-[#D4AF37] font-mono">TMDB 8.8/10</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Auth</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Firebase</div>
                 </div>
               </div>
 
-              {/* Route splitting tag */}
               <div className="flex items-center justify-between text-[10px] text-[#66645F] dark:text-[#B7B4AA] pt-0.5">
                 <span className="text-[#C49A2C] dark:text-[#D4AF37] flex items-center gap-1 font-semibold">
-                  <Zap className="w-3 h-3 text-[#CE8946]" /> Bundle: -31% via React.lazy()
+                  <Zap className="w-3 h-3 text-[#CE8946]" /> Bundle -31% code split
                 </span>
-                <span className="text-[#66645F] dark:text-[#B7B4AA]">Redux Toolkit State</span>
+                <span>Lazy Loading</span>
               </div>
             </div>
           )}
@@ -120,166 +116,109 @@ export default function ProjectCard({ project, onOpenDetails }) {
           {isNutriGenie && (
             <div className="space-y-3 font-mono">
               <div className="flex items-center justify-between border-b border-[#E7E3D8] dark:border-[#34332E] pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-[#C49A2C] dark:text-[#D4AF37] font-bold text-sm sm:text-base font-sans flex items-center gap-1">
-                    <Brain className="w-4 h-4 text-[#CE8946]" />
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[#C49A2C] dark:text-[#D4AF37] font-bold text-sm font-sans flex items-center gap-1 truncate">
+                    <Brain className="w-4 h-4 text-[#CE8946] shrink-0" />
                     Nutri<span className="text-[#171717] dark:text-white">Genie</span>
                   </span>
-                  <span className="text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-1.5 py-0.5 rounded">
-                    MERN + Gemini Vision
+                  <span className="text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-1.5 py-0.5 rounded shrink-0">
+                    Gemini API
                   </span>
                 </div>
-                <div className="text-[10px] text-[#66645F] dark:text-[#B7B4AA] flex items-center gap-1">
+                <div className="text-[10px] text-[#66645F] dark:text-[#B7B4AA] flex items-center gap-1 shrink-0">
                   <Database className="w-3 h-3 text-[#CE8946]" />
-                  MongoDB Cloud
+                  MongoDB
                 </div>
               </div>
 
-              {/* Gemini Vision Food Scanner preview */}
-              <div className="p-2.5 rounded-lg bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 text-[#171717] dark:text-[#F5F3EA]">
+              {/* AI Food Analyzer preview */}
+              <div className="p-2.5 rounded-lg bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 text-[#171717] dark:text-[#F5F3EA] truncate">
                   <Sparkles className="w-3.5 h-3.5 text-[#C49A2C] dark:text-[#D4AF37] shrink-0" />
-                  <span>Gemini Vision AI Food Scanner</span>
+                  <span className="truncate text-[11px]">AI Food Analyzer</span>
                 </div>
-                <span className="text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-2 py-0.5 rounded">
-                  Calorie & Macro Analysis
+                <span className="shrink-0 text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-2 py-0.5 rounded">
+                  Calories & Macros
                 </span>
               </div>
 
               {/* Diet Plan & Macro metrics */}
               <div className="grid grid-cols-3 gap-2 pt-0.5">
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Diet Engine</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">Indian Meal Plan</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Diet</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Indian Plans</div>
                 </div>
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Chatbot</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">24/7 Fitness AI</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Assistant</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Fitness Bot</div>
                 </div>
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Security</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">JWT + OTP Email</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Auth & UI</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">JWT · Recharts</div>
                 </div>
               </div>
 
-              {/* Backend API stats */}
               <div className="flex items-center justify-between text-[10px] text-[#66645F] dark:text-[#B7B4AA] pt-0.5">
                 <span className="text-[#C49A2C] dark:text-[#D4AF37] flex items-center gap-1 font-semibold">
-                  <Server className="w-3 h-3 text-[#CE8946]" /> 20+ REST Endpoints on Render
+                  <Server className="w-3 h-3 text-[#CE8946]" /> 20+ REST Endpoints
                 </span>
-                <span>5+ Mongoose Schemas</span>
+                <span>5+ MongoDB Schemas</span>
               </div>
             </div>
           )}
 
-          {/* 3. InterviewAI Mockup */}
-          {isInterviewAI && (
-            <div className="space-y-3 font-mono">
-              <div className="flex items-center justify-between border-b border-[#E7E3D8] dark:border-[#34332E] pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-[#C49A2C] dark:text-[#D4AF37] font-bold text-sm sm:text-base font-sans flex items-center gap-1">
-                    <Bot className="w-4 h-4 text-[#CE8946]" />
-                    Interview<span className="text-[#171717] dark:text-white">AI</span>
-                  </span>
-                  <span className="text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-1.5 py-0.5 rounded">
-                    MERN + Gemini AI
-                  </span>
-                </div>
-                <div className="text-[10px] text-[#66645F] dark:text-[#B7B4AA] flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-[#C49A2C] dark:text-[#D4AF37]" />
-                  JWT Auth
-                </div>
-              </div>
-
-              {/* Prompt/JD Input preview */}
-              <div className="p-2.5 rounded-lg bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 text-[#171717] dark:text-[#F5F3EA] truncate">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C49A2C] dark:text-[#D4AF37] shrink-0" />
-                  <span className="truncate">Resume & Job Description Competency Analyzer</span>
-                </div>
-                <span className="text-[10px] bg-[#C49A2C] dark:bg-[#D4AF37] text-white dark:text-[#171717] px-2 py-0.5 rounded font-bold">
-                  Roadmap
-                </span>
-              </div>
-
-              {/* Strategy Cards */}
-              <div className="grid grid-cols-3 gap-2 pt-0.5">
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Technical</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">DSA & System Design</div>
-                </div>
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Behavioral</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">STAR Method Prep</div>
-                </div>
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Feedback</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">Real-time Scoring</div>
-                </div>
-              </div>
-
-              {/* Bottom detail */}
-              <div className="flex items-center justify-between text-[10px] text-[#66645F] dark:text-[#B7B4AA] pt-0.5">
-                <span className="text-[#C49A2C] dark:text-[#D4AF37] flex items-center gap-1 font-semibold">
-                  <Server className="w-3 h-3 text-[#CE8946]" /> MongoDB Schema & Progress Store
-                </span>
-                <span>Express REST APIs</span>
-              </div>
-            </div>
-          )}
-
-          {/* 4. CivicCare Mockup */}
+          {/* 3. CivicCare Mockup */}
           {isCivicCare && (
             <div className="space-y-3 font-mono">
               <div className="flex items-center justify-between border-b border-[#E7E3D8] dark:border-[#34332E] pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-[#C49A2C] dark:text-[#D4AF37] font-bold text-sm sm:text-base font-sans flex items-center gap-1">
-                    <MapPin className="w-4 h-4 text-[#CE8946]" />
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[#C49A2C] dark:text-[#D4AF37] font-bold text-sm font-sans flex items-center gap-1 truncate">
+                    <MapPin className="w-4 h-4 text-[#CE8946] shrink-0" />
                     Civic<span className="text-[#171717] dark:text-white">Care</span>
                   </span>
-                  <span className="text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-1.5 py-0.5 rounded">
-                    SIH Finalist Project
+                  <span className="text-[10px] bg-[#F4E8C1] dark:bg-[#29281F] text-[#171717] dark:text-[#F5F3EA] px-1.5 py-0.5 rounded shrink-0">
+                    SIH 2025
                   </span>
                 </div>
-                <div className="text-[10px] text-[#66645F] dark:text-[#B7B4AA] flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-[#C49A2C] dark:text-[#D4AF37]" />
-                  Role-Based RBAC
+                <div className="text-[10px] text-[#66645F] dark:text-[#B7B4AA] flex items-center gap-1 shrink-0">
+                  <Award className="w-3 h-3 text-[#C49A2C] dark:text-[#D4AF37]" />
+                  Appreciated
                 </div>
               </div>
 
               {/* Issue report preview */}
-              <div className="p-2.5 rounded-lg bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 text-[#171717] dark:text-[#F5F3EA]">
+              <div className="p-2.5 rounded-lg bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 text-[#171717] dark:text-[#F5F3EA] truncate">
                   <AlertTriangle className="w-3.5 h-3.5 text-[#CE8946] shrink-0" />
-                  <span>GPS Geotagged Civic Issue Pipeline</span>
+                  <span className="truncate text-[11px]">Crowdsourced Civic Issue Reporting</span>
                 </div>
-                <span className="text-[10px] bg-[#C49A2C] dark:bg-[#D4AF37] text-white dark:text-[#171717] px-2 py-0.5 rounded font-bold">
-                  Resolved
+                <span className="shrink-0 text-[10px] bg-[#C49A2C] dark:bg-[#D4AF37] text-white dark:text-[#171717] px-2 py-0.5 rounded font-bold">
+                  Live
                 </span>
               </div>
 
               {/* Status workflow cards */}
               <div className="grid grid-cols-3 gap-2 pt-0.5">
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Reporting</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">Photo + Coordinates</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Report</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Photo + Loc</div>
                 </div>
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Municipal</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">Officer Dashboard</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Presented</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">Muradnagar</div>
                 </div>
-                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-16">
-                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Verification</span>
-                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA]">Status Tracker</div>
+                <div className="p-2 rounded bg-[#FAFAF8] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] flex flex-col justify-between h-14">
+                  <span className="text-[9px] text-[#66645F] dark:text-[#B7B4AA]">Team</span>
+                  <div className="text-[10px] font-sans font-bold text-[#171717] dark:text-[#F5F3EA] truncate">C0mrade</div>
                 </div>
               </div>
 
               {/* Bottom detail */}
               <div className="flex items-center justify-between text-[10px] text-[#66645F] dark:text-[#B7B4AA] pt-0.5">
                 <span className="text-[#C49A2C] dark:text-[#D4AF37] flex items-center gap-1 font-semibold">
-                  <Database className="w-3 h-3 text-[#CE8946]" /> MongoDB / PostGIS Geospatial
+                  <Database className="w-3 h-3 text-[#CE8946]" /> React.js & REST APIs
                 </span>
-                <span>Smart India Hackathon</span>
+                <span>SIH 2025 · Team C0mrade</span>
               </div>
             </div>
           )}
@@ -288,8 +227,16 @@ export default function ProjectCard({ project, onOpenDetails }) {
       </div>
 
       {/* Content Container */}
-      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between" style={{ transform: 'translateZ(20px)' }}>
         <div>
+          {/* Official Appreciation Badge (e.g., CivicCare) */}
+          {project.badge && (
+            <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F4E8C1] dark:bg-[#29281F] border border-[#C49A2C]/45 dark:border-[#D4AF37]/50 text-[10px] font-mono font-bold text-[#171717] dark:text-[#F4E8C1]">
+              <Award className="w-3.5 h-3.5 text-[#C49A2C] dark:text-[#D4AF37] shrink-0" />
+              <span>{project.badge}</span>
+            </div>
+          )}
+
           {/* Header & Subtitle */}
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
@@ -362,7 +309,7 @@ export default function ProjectCard({ project, onOpenDetails }) {
                 href={project.liveDemo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all duration-150 cursor-pointer shadow-xs
+                className="flex-1 btn-ripple inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all duration-150 cursor-pointer shadow-xs
                   bg-[#C49A2C] hover:bg-[#CE8946] text-white
                   dark:bg-[#D4AF37] dark:hover:bg-[#CE8946] dark:text-[#171717]"
               >

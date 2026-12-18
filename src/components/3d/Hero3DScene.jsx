@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useTheme } from '../../context/ThemeContext';
-import { Sparkles, Code2, Layers, Server } from 'lucide-react';
+import { Layers, Server } from 'lucide-react';
 
 /**
  * Creates a high-DPI dynamic texture for the laptop screen
@@ -213,7 +213,9 @@ export default function Hero3DScene() {
     }
 
     let isVisible = true;
+    let isTabVisible = !document.hidden;
     let animationFrameId = null;
+    const isSmallScreen = window.innerWidth < 768;
 
     // 1. Scene, Camera, Renderer
     const scene = new THREE.Scene();
@@ -222,12 +224,12 @@ export default function Hero3DScene() {
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
-      antialias: true,
+      antialias: !isSmallScreen,
       powerPreference: 'high-performance'
     });
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isSmallScreen ? 1.5 : 2));
+    renderer.shadowMap.enabled = !isSmallScreen;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
@@ -480,6 +482,7 @@ export default function Hero3DScene() {
       [[-1.7, 1.9, -0.3], [0, 0.4, 0]]
     ];
 
+    const lineGeos = [];
     connections.forEach(([start, end]) => {
       const curve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(...start),
@@ -488,6 +491,7 @@ export default function Hero3DScene() {
       );
       const points = curve.getPoints(24);
       const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+      lineGeos.push(lineGeo);
       const line = new THREE.Line(lineGeo, lineMat);
       workspaceGroup.add(line);
     });
@@ -520,7 +524,7 @@ export default function Hero3DScene() {
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // 5. IntersectionObserver (Pause RAF when offscreen)
+    // 5. IntersectionObserver & Visibility Pause
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
@@ -528,6 +532,14 @@ export default function Hero3DScene() {
       { threshold: 0.1 }
     );
     observer.observe(container);
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) {
+        clock.getDelta();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     // 6. Smooth Entrance Animation
     let entranceProgress = 0;
@@ -540,20 +552,20 @@ export default function Hero3DScene() {
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      if (!isVisible) return;
+      if (!isVisible || !isTabVisible) return;
 
-      const delta = clock.getDelta();
+      const delta = Math.min(clock.getDelta(), 0.05);
       const elapsedTime = clock.getElapsedTime();
 
       // Entrance interpolation
       if (entranceProgress < 1) {
-        entranceProgress = Math.min(entranceProgress + delta * 1.2, 1);
-        const ease = 1 - Math.pow(1 - entranceProgress, 3); // cubic out
-        workspaceGroup.position.y = -0.55 + ease * 0.55;
-        workspaceGroup.position.z = -0.5 + ease * 0.5;
-        const s = 0.9 + ease * 0.1;
-        workspaceGroup.scale.set(s, s, s);
+        entranceProgress = Math.min(entranceProgress + delta * 1.25, 1);
       }
+      const ease = 1 - Math.pow(1 - entranceProgress, 3);
+      const entranceYOffset = (1 - ease) * -0.55;
+      const entranceZOffset = (1 - ease) * -0.5;
+      const s = 0.9 + ease * 0.1;
+      workspaceGroup.scale.set(s, s, s);
 
       if (!prefersReducedMotion) {
         // Smooth lerp mouse parallax
@@ -564,10 +576,10 @@ export default function Hero3DScene() {
         const idleY = Math.sin(elapsedTime * 0.85) * 0.055;
         const idleRotZ = Math.sin(elapsedTime * 0.45) * 0.015;
 
-        // Scroll parallax reaction (moves back and dims gently as user scrolls down)
+        // Scroll parallax reaction layered on top of entrance offset
         const scrollFactor = Math.min(scrollY / 600, 1);
-        workspaceGroup.position.z = -scrollFactor * 1.2;
-        workspaceGroup.position.y = idleY - scrollFactor * 0.35;
+        workspaceGroup.position.z = entranceZOffset - scrollFactor * 1.1;
+        workspaceGroup.position.y = entranceYOffset + idleY - scrollFactor * 0.35;
         workspaceGroup.rotation.y = curRotY + Math.sin(elapsedTime * 0.3) * 0.02 - scrollFactor * 0.15;
         workspaceGroup.rotation.x = curRotX + scrollFactor * 0.1;
         workspaceGroup.rotation.z = idleRotZ;
@@ -627,6 +639,7 @@ export default function Hero3DScene() {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       observer.disconnect();
 
       if (container && renderer.domElement && container.contains(renderer.domElement)) {
@@ -662,8 +675,9 @@ export default function Hero3DScene() {
 
       cardGeos.forEach((g) => g.dispose());
       cardMats.forEach((m) => m.dispose());
-      cardTextures.forEach((t) => t.dispose());
-      screenTexture.dispose();
+      cardTextures.forEach((t) => t && t.dispose());
+      lineGeos.forEach((g) => g.dispose());
+      if (screenTexture) screenTexture.dispose();
 
       renderer.dispose();
     };

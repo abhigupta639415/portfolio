@@ -27,6 +27,11 @@ export default function ZeroGravityCanvas({
     const container = containerRef.current;
     if (!container) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
+    // Skip heavy background WebGL on reduced-motion or small mobile viewports
+    if (prefersReducedMotion || isMobile) return;
+
     // Check WebGL
     try {
       const testCanvas = document.createElement('canvas');
@@ -37,6 +42,7 @@ export default function ZeroGravityCanvas({
     }
 
     let isVisible = true;
+    let isTabVisible = !document.hidden;
     let animId = null;
 
     // 1. Scene, Camera, Renderer
@@ -99,9 +105,8 @@ export default function ZeroGravityCanvas({
       clearcoatRoughness: 0.1
     });
 
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const actualFragmentCount = isMobile ? Math.min(fragmentCount, 20) : fragmentCount;
-    const actualParticleCount = isMobile ? Math.min(particleCount, 50) : particleCount;
+    const actualFragmentCount = Math.min(fragmentCount, 30);
+    const actualParticleCount = Math.min(particleCount, 95);
 
     const instancedShards = new THREE.InstancedMesh(shardGeo, shardMat, actualFragmentCount);
     scene.add(instancedShards);
@@ -110,7 +115,7 @@ export default function ZeroGravityCanvas({
     const dummy = new THREE.Object3D();
     const shardData = [];
 
-    const xRange = isMobile ? 8 : 14;
+    const xRange = 14;
     const yRange = 10;
     const zRange = 6;
 
@@ -204,10 +209,7 @@ export default function ZeroGravityCanvas({
     window.addEventListener('mouseleave', onMouseLeave, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // 6. Reduced Motion Detection
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // 7. IntersectionObserver
+    // 6. IntersectionObserver & Visibility Pause
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
@@ -216,12 +218,20 @@ export default function ZeroGravityCanvas({
     );
     observer.observe(container);
 
-    // 8. Physics & Animation Loop
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) {
+        clock.getDelta();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    // 7. Physics & Animation Loop
     const clock = new THREE.Clock();
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
-      if (!isVisible) return;
+      if (!isVisible || !isTabVisible) return;
 
       const delta = Math.min(clock.getDelta(), 0.1);
       const time = clock.getElapsedTime();
@@ -336,6 +346,7 @@ export default function ZeroGravityCanvas({
       window.removeEventListener('mouseleave', onMouseLeave);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       observer.disconnect();
 
       if (container && renderer.domElement && container.contains(renderer.domElement)) {

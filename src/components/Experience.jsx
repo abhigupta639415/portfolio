@@ -10,7 +10,7 @@ import {
 import { experienceData } from '../data/portfolioData';
 
 export default function Experience({ onOpenCertificate }) {
-  const getCompanyLogo = (expId, company) => {
+  const getCompanyLogo = (expId, company, monogram) => {
     if (expId === 'mlsa-experience' || company.includes('MLSA')) {
       return (
         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C49A2C] to-[#CE8946] dark:from-[#D4AF37] dark:to-[#CE8946] p-[1.5px] shadow-2xs shrink-0">
@@ -29,7 +29,7 @@ export default function Experience({ onOpenCertificate }) {
     return (
       <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C49A2C] to-[#CE8946] dark:from-[#D4AF37] dark:to-[#CE8946] p-[1.5px] shadow-2xs shrink-0">
         <div className="w-full h-full bg-[#FFFFFF] dark:bg-[#1D1D1A] rounded-[9px] flex items-center justify-center font-mono font-bold text-xs text-[#171717] dark:text-[#F5F3EA]">
-          CV
+          {monogram || company.slice(0, 2).toUpperCase()}
         </div>
       </div>
     );
@@ -63,12 +63,12 @@ export default function Experience({ onOpenCertificate }) {
               {/* Timeline Marker Node */}
               <div className="absolute -left-[31px] sm:-left-[39px] top-2 w-4 h-4 rounded-full bg-[#FFFFFF] dark:bg-[#1D1D1A] border-2 border-[#C49A2C] dark:border-[#D4AF37] group-hover:bg-[#C49A2C] dark:group-hover:bg-[#D4AF37] transition-colors shadow-2xs" />
 
-              <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] transition-all duration-200 shadow-2xs hover:shadow-xs">
+              <div className="glow-card-border p-6 sm:p-8 rounded-2xl glass-surface border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] transition-all duration-200 shadow-2xs hover:shadow-[0_14px_32px_-10px_rgba(212,175,55,0.2)]">
                 
                 {/* Header Info */}
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
                   <div className="flex items-start gap-3.5">
-                    {getCompanyLogo(exp.id, exp.company)}
+                    {getCompanyLogo(exp.id, exp.company, exp.monogram)}
                     
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">

@@ -40,7 +40,7 @@ export default function Certifications({ onOpenCertificate }) {
             return (
               <div
                 key={cert.id}
-                className="p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] transition-all duration-200 shadow-2xs hover:shadow-xs flex flex-col justify-between"
+                className="glow-card-border p-6 sm:p-7 rounded-2xl glass-surface border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] transition-all duration-200 shadow-2xs hover:shadow-[0_14px_32px_-10px_rgba(212,175,55,0.2)] flex flex-col justify-between"
               >
                 <div>
                   {/* Top Bar: Icon & Badge */}

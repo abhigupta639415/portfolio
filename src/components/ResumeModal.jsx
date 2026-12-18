@@ -11,6 +11,7 @@ import {
   experienceData,
   projectsData,
   skillsData,
+  certificationsData,
   achievementsData
 } from '../data/portfolioData';
 
@@ -116,8 +117,6 @@ export default function ResumeModal({ isOpen, onClose }) {
               <a href={`mailto:${personalInfo.email}`} className="text-[#C49A2C] hover:underline font-mono">
                 {personalInfo.email}
               </a>
-              <span>&bull;</span>
-              <span className="font-mono">{personalInfo.phone}</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[#66645F] text-xs mt-1.5 font-mono">
@@ -148,9 +147,19 @@ export default function ResumeModal({ isOpen, onClose }) {
               <span className="text-xs font-medium text-[#66645F] font-mono">{educationData.duration}</span>
             </div>
             <div className="text-xs text-[#66645F] mt-1">
-              <span className="font-semibold text-[#171717]">Relevant Coursework: </span>
+              <span className="font-semibold text-[#171717]">Focus Areas: </span>
               {educationData.coursework.join(', ')}
             </div>
+            {educationData.schooling && (
+              <div className="mt-2 space-y-0.5 text-xs text-[#66645F]">
+                {educationData.schooling.map((s) => (
+                  <div key={s.level} className="flex items-baseline justify-between gap-2">
+                    <span><span className="font-semibold text-[#171717]">{s.level}:</span> {s.institution}</span>
+                    <span className="font-mono">{s.score}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Experience */}
@@ -214,38 +223,35 @@ export default function ResumeModal({ isOpen, onClose }) {
               Technical Skills
             </h2>
             <div className="space-y-1 text-xs text-[#66645F]">
-              <div><span className="font-semibold text-[#171717]">Languages: </span>{skillsData.languages.skills.join(', ')}</div>
-              <div><span className="font-semibold text-[#171717]">Frontend: </span>{skillsData.frontend.skills.join(', ')}</div>
-              <div><span className="font-semibold text-[#171717]">Backend: </span>{skillsData.backend.skills.join(', ')}</div>
-              <div><span className="font-semibold text-[#171717]">Database: </span>{skillsData.database.skills.join(', ')}</div>
-              <div><span className="font-semibold text-[#171717]">Core CS: </span>{skillsData.core.skills.join(', ')}</div>
-              <div><span className="font-semibold text-[#171717]">Tools & Platforms: </span>{skillsData.tools.skills.join(', ')}</div>
-              <div><span className="font-semibold text-[#171717]">AI / APIs: </span>{skillsData.ai.skills.join(', ')}</div>
+              {Object.values(skillsData).map((group) => (
+                <div key={group.category}>
+                  <span className="font-semibold text-[#171717]">{group.category}: </span>
+                  {group.skills.join(', ')}
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Achievements */}
+          {/* Certifications & Achievements */}
           <div>
             <h2 className="text-xs font-bold text-[#171717] uppercase tracking-wider border-b border-[#E7E3D8] pb-1 mb-2">
-              Achievements & Certifications
+              Certifications & Achievements
             </h2>
             <ul className="list-disc list-outside pl-4 text-xs text-[#66645F] space-y-1">
-              <li>
-                <span className="font-semibold text-[#171717]">AWS Certified Cloud Practitioner: </span>
-                Validated knowledge of cloud fundamentals and core AWS services including EC2, S3, and IAM.
-              </li>
-              <li>
-                <span className="font-semibold text-[#171717]">Smart India Hackathon 2025: </span>
-                Selected at institute level among 100+ teams for developing an innovative technology-driven solution.
-              </li>
-              <li>
-                <span className="font-semibold text-[#171717]">B-PLAN — ENDEAVOUR'25: </span>
-                Certificate of Participation awarded by E-CELL KIET, KIET Group of Institutions (2nd – 3rd May 2025).
-              </li>
-              <li>
-                <span className="font-semibold text-[#171717]">250+ LeetCode Problems: </span>
-                Solved 250+ DSA problems covering arrays, strings, linked lists, recursion, searching, sorting, greedy algorithms, and dynamic programming.
-              </li>
+              {certificationsData.map((cert) => (
+                <li key={cert.id}>
+                  <span className="font-semibold text-[#171717]">
+                    {cert.title} ({cert.organization}, {cert.issueDate}):{' '}
+                  </span>
+                  {cert.description}
+                </li>
+              ))}
+              {achievementsData.map((ach) => (
+                <li key={ach.id}>
+                  <span className="font-semibold text-[#171717]">{ach.title}: </span>
+                  {ach.description}
+                </li>
+              ))}
             </ul>
           </div>
 

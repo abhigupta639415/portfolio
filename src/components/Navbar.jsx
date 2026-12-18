@@ -8,8 +8,8 @@ import MagneticButton from './zerogravity/MagneticButton';
 const navLinks = [
   { name: 'Home', href: '#hero' },
   { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
   { name: 'Skills', href: '#skills' },
   { name: 'Certifications', href: '#certifications' },
   { name: 'Achievements', href: '#achievements' },
@@ -38,8 +38,8 @@ export default function Navbar({ onOpenResume }) {
       }
       setLastScrollY(currentScrollY);
 
-      // Active section detection
-      const sections = ['hero', 'about', 'experience', 'projects', 'skills', 'certifications', 'achievements', 'contact'];
+      // Active section detection (matches exact page section order)
+      const sections = ['hero', 'about', 'projects', 'experience', 'skills', 'certifications', 'achievements', 'contact'];
       const scrollPosition = currentScrollY + 140;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -146,10 +146,10 @@ export default function Navbar({ onOpenResume }) {
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl transition-all duration-150 cursor-pointer
+                className="btn-ripple inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl transition-all duration-150 cursor-pointer
                   bg-[#C49A2C] hover:bg-[#CE8946] text-[#FFFFFF]
                   dark:bg-[#D4AF37] dark:hover:bg-[#CE8946] dark:text-[#171717]
-                  shadow-xs hover:shadow-md hover:scale-102"
+                  shadow-xs hover:shadow-[0_8px_22px_-6px_rgba(212,175,55,0.45)] hover:scale-102"
                 title="View Resume in Browser"
               >
                 <FileText className="w-3.5 h-3.5" />

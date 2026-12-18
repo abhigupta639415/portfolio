@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useRef } from 'react';
 import {
   ArrowDown,
   Download,
@@ -7,7 +7,7 @@ import {
   Linkedin,
   Code2
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { personalInfo, heroData } from '../data/portfolioData';
 import FloatingElement from './zerogravity/FloatingElement';
 import MagneticButton from './zerogravity/MagneticButton';
@@ -30,6 +30,14 @@ function Hero3DPlaceholder() {
 }
 
 export default function Hero({ onOpenResume }) {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const textParallaxY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const glowParallaxY = useTransform(scrollYProgress, [0, 1], [0, -64]);
+
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -74,12 +82,19 @@ export default function Hero({ onOpenResume }) {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="relative pt-32 pb-16 md:pt-40 md:pb-24 flex items-center justify-center overflow-hidden"
     >
-      {/* Subtle, minimal ambient glow */}
-      <div className="absolute top-16 left-1/4 w-96 h-96 rounded-full bg-[#C49A2C]/5 dark:bg-[#D4AF37]/5 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-[#CE8946]/5 blur-3xl pointer-events-none" />
+      {/* Subtle ambient glows with scroll parallax */}
+      <motion.div
+        style={{ y: glowParallaxY }}
+        className="absolute top-16 left-1/4 w-96 h-96 rounded-full bg-[#C49A2C]/8 dark:bg-[#D4AF37]/8 blur-3xl pointer-events-none"
+      />
+      <motion.div
+        style={{ y: glowParallaxY }}
+        className="absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-[#CE8946]/8 blur-3xl pointer-events-none"
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -89,6 +104,7 @@ export default function Hero({ onOpenResume }) {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
+            style={{ y: textParallaxY }}
             className="lg:col-span-7 flex flex-col items-start text-left"
           >
             
@@ -98,6 +114,7 @@ export default function Hero({ onOpenResume }) {
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F4E8C1] dark:bg-[#29281F] border border-[#E7E3D8] dark:border-[#34332E] text-xs font-mono font-semibold text-[#171717] dark:text-[#F5F3EA] mb-5 tracking-wider uppercase shadow-xs">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C49A2C] dark:bg-[#D4AF37] animate-pulse" />
                   <span>{heroData.eyebrow}</span>
+                  <span className="inline-block w-[6px] h-[12px] bg-[#C49A2C] dark:bg-[#D4AF37] typing-cursor ml-0.5" aria-hidden="true" />
                 </div>
               </FloatingElement>
             </motion.div>
@@ -138,7 +155,7 @@ export default function Hero({ onOpenResume }) {
                 <button
                   type="button"
                   onClick={() => scrollToSection('projects')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer shadow-xs hover:shadow-md hover:scale-102
+                  className="btn-ripple inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer shadow-xs hover:shadow-[0_10px_28px_-6px_rgba(212,175,55,0.45)] hover:scale-102
                     bg-[#C49A2C] hover:bg-[#CE8946] text-white
                     dark:bg-[#D4AF37] dark:hover:bg-[#CE8946] dark:text-[#171717]"
                 >
@@ -152,7 +169,7 @@ export default function Hero({ onOpenResume }) {
                 <button
                   type="button"
                   onClick={handleDownloadResume}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer hover:scale-102
+                  className="btn-ripple inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer hover:scale-102
                     bg-[#FFFFFF] dark:bg-[#1D1D1A] hover:bg-[#FAFAF8] dark:hover:bg-[#23231F]
                     text-[#171717] dark:text-[#F5F3EA]
                     border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37]

@@ -32,13 +32,13 @@ export default function Projects() {
 
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] text-xs font-mono font-semibold text-[#171717] dark:text-[#F5F3EA] shadow-2xs shrink-0">
               <Sparkles className="w-3.5 h-3.5 text-[#C49A2C] dark:text-[#D4AF37]" />
-              <span>4 Applications &bull; Production Live</span>
+              <span>{projectsData.length} Applications &bull; Live Demos</span>
             </div>
           </div>
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
           {projectsData.map((project) => (
             <ProjectCard
               key={project.id}

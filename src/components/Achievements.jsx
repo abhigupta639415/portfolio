@@ -44,7 +44,7 @@ export default function Achievements({ onOpenCertificate }) {
             Achievements & Problem Solving
           </h2>
           <p className="text-sm sm:text-base text-[#66645F] dark:text-[#B7B4AA] mt-2 max-w-xl">
-            National hackathon selections, innovation summit participation, and algorithmic milestones.
+            National hackathon selection, technical mentorship, algorithmic problem solving, and official civic recognition.
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export default function Achievements({ onOpenCertificate }) {
           {achievementsData.map((item) => (
             <div
               key={item.id}
-              className="p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] transition-all duration-200 shadow-2xs hover:shadow-xs flex flex-col justify-between"
+              className="glow-card-border p-6 sm:p-7 rounded-2xl glass-surface border border-[#E7E3D8] dark:border-[#34332E] hover:border-[#C49A2C] dark:hover:border-[#D4AF37] transition-all duration-200 shadow-2xs hover:shadow-[0_14px_32px_-10px_rgba(212,175,55,0.2)] flex flex-col justify-between"
             >
               <div>
                 {/* Header: Icon & Badge */}

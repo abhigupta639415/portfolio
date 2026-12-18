@@ -1,72 +1,80 @@
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useRef, useEffect } from 'react';
 
 /**
  * TiltCard
- * 
- * High-performance 3D perspective tilt container with:
- * - perspective(1000px) rotateX and rotateY physics
- * - Smooth spring damping on mouse leave
- * - Physical translateZ layer lift-off
- * - Interactive cursor-following specular sheen / glare
- * - Zero external dependencies (uses requestAnimationFrame physics)
+ * Zero-rerender 3D perspective tilt container with:
+ * - perspective(1000px) rotateX / rotateY direct DOM transforms
+ * - preserve-3d so child layers using translateZ() pop in depth
+ * - cursor-following soft glare sheen
+ * - animated gold glowing border halo on hover
+ * - automatic disable on touch devices and prefers-reduced-motion
  */
 export default function TiltCard({
   children,
   className = '',
-  maxTilt = 12,
+  maxTilt = 8,
   perspective = 1000,
-  scaleOnHover = 1.02,
-  liftZ = 24,
+  scaleOnHover = 1.015,
+  liftZ = 16,
   showGlare = true,
-  glareOpacity = 0.18,
+  glareOpacity = 0.2,
   onClick,
   ...props
 }) {
   const cardRef = useRef(null);
-  const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)');
-  const [glarePos, setGlarePos] = useState({ x: 50, y: 50, opacity: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
+  const glareRef = useRef(null);
+  const haloRef = useRef(null);
+  const canTilt = useRef(false);
   const rafRef = useRef(null);
 
-  const handleMouseMove = useCallback((e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+  useEffect(() => {
+    const isPointerFine = window.matchMedia('(pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    canTilt.current = isPointerFine && !prefersReducedMotion;
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMouseMove = (e) => {
+    const el = cardRef.current;
+    if (!el || !canTilt.current) return;
+
+    const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-
-    const normX = (x / rect.width) * 2 - 1; // -1 to 1
-    const normY = (y / rect.height) * 2 - 1; // -1 to 1
-
+    const normX = (x / rect.width) * 2 - 1;
+    const normY = (y / rect.height) * 2 - 1;
     const rotX = -normY * maxTilt;
     const rotY = normX * maxTilt;
+    const px = (x / rect.width) * 100;
+    const py = (y / rect.height) * 100;
 
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
-
     rafRef.current = requestAnimationFrame(() => {
-      setTransform(
-        `perspective(${perspective}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(${liftZ}px) scale(${scaleOnHover})`
-      );
-      if (showGlare) {
-        setGlarePos({
-          x: (x / rect.width) * 100,
-          y: (y / rect.height) * 100,
-          opacity: glareOpacity
-        });
+      el.style.transition = 'transform 0.08s cubic-bezier(0.2, 0, 0, 1)';
+      el.style.transform = `perspective(${perspective}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(${liftZ}px) scale(${scaleOnHover})`;
+      if (showGlare && glareRef.current) {
+        glareRef.current.style.opacity = String(glareOpacity);
+        glareRef.current.style.background = `radial-gradient(circle 340px at ${px.toFixed(1)}% ${py.toFixed(1)}%, rgba(255, 255, 255, 0.36), rgba(212, 175, 55, 0.14) 45%, transparent 78%)`;
       }
     });
-  }, [maxTilt, perspective, liftZ, scaleOnHover, showGlare, glareOpacity]);
+  };
 
   const handleMouseEnter = () => {
-    setIsHovered(true);
+    if (!canTilt.current) return;
+    if (haloRef.current) haloRef.current.style.opacity = '1';
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
+    const el = cardRef.current;
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    // Smooth spring return to zero-gravity equilibrium
-    setTransform(`perspective(${perspective}px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)`);
-    setGlarePos((prev) => ({ ...prev, opacity: 0 }));
+    if (el) {
+      el.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+      el.style.transform = `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)`;
+    }
+    if (glareRef.current) glareRef.current.style.opacity = '0';
+    if (haloRef.current) haloRef.current.style.opacity = '0';
   };
 
   return (
@@ -77,41 +85,36 @@ export default function TiltCard({
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       style={{
-        transform,
+        transform: `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) translateZ(0px)`,
         transformStyle: 'preserve-3d',
-        transition: isHovered
-          ? 'transform 0.1s cubic-bezier(0.2, 0, 0, 1)'
-          : 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)',
-        willChange: 'transform'
+        willChange: 'transform',
       }}
       className={`relative group ${className}`}
       {...props}
     >
-      {/* Lift-off ambient shadow expansion */}
+      {/* Lift-off ambient gold halo */}
       <div
-        className={`absolute -inset-1 rounded-3xl transition-opacity duration-500 pointer-events-none -z-10 ${
-          isHovered ? 'opacity-100' : 'opacity-0'
-        }`}
+        ref={haloRef}
+        className="absolute -inset-1.5 rounded-[inherit] transition-opacity duration-500 pointer-events-none -z-10 opacity-0"
         style={{
-          background: 'radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(0,0,0,0) 70%)',
-          filter: 'blur(16px)'
+          background: 'radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(206, 137, 70, 0.08) 45%, transparent 75%)',
+          filter: 'blur(18px)',
         }}
+        aria-hidden="true"
       />
 
-      {/* Main Content (Child layers can use transform: translateZ(px) for parallax depth) */}
-      <div style={{ transform: 'translateZ(0px)', transformStyle: 'preserve-3d' }}>
+      {/* Main Content */}
+      <div className="h-full" style={{ transform: 'translateZ(0px)', transformStyle: 'preserve-3d' }}>
         {children}
       </div>
 
-      {/* Specular Glare Surface */}
+      {/* Specular Glare Overlay */}
       {showGlare && (
         <div
-          className="absolute inset-0 rounded-[inherit] pointer-events-none overflow-hidden transition-opacity duration-300"
-          style={{
-            opacity: glarePos.opacity,
-            background: `radial-gradient(circle 320px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.4), rgba(212, 175, 55, 0.08) 50%, transparent 80%)`,
-            mixBlendMode: 'overlay'
-          }}
+          ref={glareRef}
+          className="absolute inset-0 rounded-[inherit] pointer-events-none overflow-hidden transition-opacity duration-300 opacity-0"
+          style={{ mixBlendMode: 'overlay' }}
+          aria-hidden="true"
         />
       )}
     </div>
