@@ -1,61 +1,80 @@
-import React, { useState } from 'react';
-import ProjectCard from './ProjectCard';
-import ProjectModal from './ProjectModal';
+import React, { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { projectsData } from '../data/portfolioData';
-import { Sparkles } from 'lucide-react';
+import { rangeLabel } from '../lib/dates';
+import FilmSearch from './FilmSearch';
 
-export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
+const SHEETS = ['bg-pink', 'bg-marigold', 'bg-lilac'];
+
+function Sheet({ project, index }) {
+  const markerRef = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: markerRef,
+    offset: ['start end', 'start 0.18'],
+  });
+  // The picture arrives lying down like a stack plate, then stands up to face you.
+  const rotateX = useTransform(scrollYProgress, [0.25, 1], [52, 0]);
+  const rotateZ = useTransform(scrollYProgress, [0.25, 1], [-34, 0]);
+  const scale = useTransform(scrollYProgress, [0.25, 1], [0.72, 1]);
 
   return (
-    <section id="projects" className="py-20 sm:py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-start mb-10 sm:mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-6 h-[2px] bg-[#C49A2C] dark:bg-[#D4AF37]" />
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#C49A2C] dark:text-[#D4AF37]">
-              02 &middot; Featured Work
-            </span>
+    <>
+      <div ref={markerRef} aria-hidden="true" />
+      <article
+        className={`sheet on-colour ${SHEETS[index]} mb-6 overflow-hidden sheets:sticky sheets:mb-0 sheets:min-h-[calc(100svh-132px)]`}
+        style={{ top: 84 + index * 18 }}
+      >
+        <div className="grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:p-14 sheets:min-h-[calc(100svh-132px)]">
+          <div>
+            <h3 className="display text-[clamp(2.1rem,4.6vw,3.9rem)]">{project.name}</h3>
+            <p className="mt-2 font-medium">{rangeLabel(project.start, project.end)}</p>
+            <p className="mt-5 max-w-[46ch] text-xl font-medium leading-snug">{project.summary}</p>
+            <ul className="mt-5 max-w-[56ch] list-disc space-y-2 pl-5">
+              {project.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <p className="mt-5 max-w-[56ch]">Built with {project.stack}.</p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="btn-petrol">
+                Open {project.name}
+              </a>
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-line">
+                Read the code
+              </a>
+            </div>
           </div>
-          
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between w-full gap-4">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#171717] dark:text-[#F5F3EA]">
-                Featured Projects
-              </h2>
-              <p className="text-sm sm:text-base text-[#66645F] dark:text-[#B7B4AA] mt-2 max-w-xl">
-                Production-deployed full-stack applications showcasing modern frontend architecture, RESTful API design, and AI model integrations.
-              </p>
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFFFF] dark:bg-[#1D1D1A] border border-[#E7E3D8] dark:border-[#34332E] text-xs font-mono font-semibold text-[#171717] dark:text-[#F5F3EA] shadow-2xs shrink-0">
-              <Sparkles className="w-3.5 h-3.5 text-[#C49A2C] dark:text-[#D4AF37]" />
-              <span>{projectsData.length} Applications &bull; Live Demos</span>
-            </div>
+          <div style={{ perspective: 1600 }} className="max-lg:order-first">
+            <motion.div style={reduced ? undefined : { rotateX, rotateZ, scale }}>
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width="1378"
+                  height="829"
+                  loading="lazy"
+                  className="shot h-auto w-full"
+                />
+              ) : (
+                <FilmSearch />
+              )}
+            </motion.div>
           </div>
         </div>
+      </article>
+    </>
+  );
+}
 
-        {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
-          {projectsData.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onOpenDetails={(p) => setSelectedProject(p)}
-            />
-          ))}
-        </div>
-
-        {/* Deep Dive Architecture Modal */}
-        {selectedProject && (
-          <ProjectModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
-        )}
-
+export default function Projects() {
+  return (
+    <section id="projects" className="px-3 sm:px-5">
+      <div className="mx-auto max-w-[1400px]">
+        <h2 className="section-title mb-8 px-2 sm:px-3">Projects</h2>
+        {projectsData.map((p, i) => (
+          <Sheet key={p.id} project={p} index={i} />
+        ))}
       </div>
     </section>
   );
