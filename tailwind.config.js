@@ -1,62 +1,35 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        // Light Mode Tokens
-        light: {
-          bg: '#FAFAF8',
-          card: '#FFFFFF',
-          text: '#171717',
-          secondary: '#66645F',
-          accent: '#C49A2C',
-          gold: '#F4E8C1',
-          border: '#E7E3D8',
-          darkSection: '#171717',
-          bronze: '#CE8946',
-        },
-        // Dark Mode Tokens
-        dark: {
-          bg: '#0F0F0E',
-          secondaryBg: '#171716',
-          card: '#1D1D1A',
-          elevated: '#23231F',
-          text: '#F5F3EA',
-          secondary: '#B7B4AA',
-          accent: '#D4AF37',
-          lightAccent: '#F4E8C1',
-          border: '#34332E',
-          mutedAccent: '#BDB76B',
-          bronze: '#CE8946',
-          pillBg: '#29281F',
-        },
-        // Semantic Gold / Accent colors
-        gold: {
-          DEFAULT: '#C49A2C',
-          dark: '#D4AF37',
-          light: '#F4E8C1',
-          hover: '#CE8946',
-        },
-        bronze: {
-          DEFAULT: '#CE8946',
-        }
+        // These follow the light/dark theme (values in src/index.css)
+        ground: 'var(--ground)',
+        raised: 'var(--raised)',
+        ink: 'var(--ink)',
+        muted: 'var(--muted)',
+        line: 'var(--line)',
+        // These never change: one colour per layer of the stack
+        petrol: '#06282B',
+        marigold: '#FFB72B', // interface
+        pink: '#FF6F9F', // server
+        lilac: '#B9A8FF', // AI
+        mint: '#62E3BF', // data
       },
       fontFamily: {
-        sans: ['Inter', 'Manrope', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['"Hanken Grotesk Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Anybody Variable"', '"Hanken Grotesk Variable"', 'sans-serif'],
       },
-      boxShadow: {
-        'card-light': '0 2px 8px -2px rgba(23, 23, 23, 0.04), 0 0 0 1px #E7E3D8',
-        'card-dark': '0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 0 1px #34332E',
-        'card-hover-light': '0 10px 24px -4px rgba(196, 154, 44, 0.12), 0 0 0 1px #C49A2C',
-        'card-hover-dark': '0 10px 24px -4px rgba(212, 175, 55, 0.18), 0 0 0 1px #D4AF37',
-      }
     },
   },
-  plugins: [],
-}
+  plugins: [
+    // Project sheets only pin and stack when the window has room for a whole sheet
+    plugin(({ addVariant }) =>
+      addVariant('sheets', '@media (min-width: 1024px) and (min-height: 700px)')
+    ),
+  ],
+};

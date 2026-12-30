@@ -14,14 +14,4 @@ export default defineConfig({
     host: '0.0.0.0',
     allowedHosts: true,
   },
-  build: {
-    chunkSizeWarningLimit: 800,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          three: ['three'],
-        },
-      },
-    },
-  },
 })
